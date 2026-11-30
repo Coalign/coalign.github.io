@@ -3,243 +3,76 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#000000">
-  <meta name="description" content="Coalign brings the requirements behind two code branches into one review, so your team can see where changes fit, what was checked, and what still needs a decision.">
-  <meta property="og:title" content="Coalign — Review code changes together">
-  <meta property="og:description" content="Coalign brings the requirements behind two code branches into one review, so your team can see where changes fit, what was checked, and what still needs a decision.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Coalign connects the coding agents on your team, so they can share context and ask each other questions without you passing messages between them.">
+  <meta property="og:title" content="Coalign — Shared context for your team’s coding agents">
+  <meta property="og:description" content="Coalign connects the coding agents on your team, so they can share context and ask each other questions without you passing messages between them.">
   <meta property="og:type" content="website">
-  <title>Coalign — Review code changes together</title>
+  <title>Coalign — Shared context for your team’s coding agents</title>
   <link rel="icon" href="assets/favicon.svg?v=logo-2" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/geist-variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="product-site.css?v=1">
-  <script src="script.js?v=customer-review-1" defer></script>
+  <link rel="stylesheet" href="site.css?v=1">
+  <script src="art.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <defs>
-      <symbol id="logo" viewBox="0 0 32 32"><image href="assets/mark.svg?v=logo-2" width="32" height="32"/></symbol>
-      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
-      <symbol id="branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 7.5v9M18 7.5a6 6 0 0 1-6 6H6"/></symbol>
-      <symbol id="source" viewBox="0 0 24 24"><path d="M9 15 15 9m-5-4H8a5 5 0 0 0-5 5v2a5 5 0 0 0 5 5m6 2h2a5 5 0 0 0 5-5v-2a5 5 0 0 0-5-5"/></symbol>
-      <symbol id="check" viewBox="0 0 24 24"><path d="m6 12 4 4 8-8"/></symbol>
-      <symbol id="shield" viewBox="0 0 24 24"><path d="m12 3 8 3v5c0 5-4 8-8 10-4-2-8-5-8-10V6l8-3Z"/><path d="m8 12 3 3 5-6"/></symbol>
-      <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
-      <symbol id="play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7V5Z"/></symbol>
-      <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 13-3l2 3M4 16l2 3a8 8 0 0 0 13-3"/></symbol>
-    </defs>
-  </svg>
-  <header class="header">
-    <div class="container header-inner">
-      <a class="wordmark" href="#top" aria-label="Coalign home" translate="no"><svg class="brand-mark" aria-hidden="true"><use href="#logo"/></svg>coalign</a>
-      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
-      <nav id="navigation" class="navigation" aria-label="Main navigation">
-        <a href="#workflow">How it works</a><a href="#product">Review demo</a><a href="#questions">FAQ</a>
-        <a class="button button-compact button-white" href="contact.html" data-contact>Get updates<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-      </nav>
-    </div>
-  </header>
-  <main id="main">
-    <section id="top" class="intro" aria-labelledby="hero-title">
-      <div class="intro-copy">
-        <h1 id="hero-title">Know what you’re merging.</h1>
-        <p>Coalign helps teams review code written with AI agents. See what each branch was trying to do, where the changes conflict, and what to check before you merge.</p>
-        <div class="intro-actions"><a class="button button-white" href="#product">Try the review demo <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a class="quiet-link" href="#workflow">How it works</a></div>
-      </div>
-      <figure class="branch-figure" aria-label="Two branches, main and feat/cache, flow into a single proposed review.">
-        <svg class="branch-art" viewBox="0 0 620 408" aria-hidden="true" fill="none">
-          <defs>
-            <linearGradient id="upper-ink" x1="0" x2="1" y1="0" y2=".65"><stop stop-color="#252c3a"/><stop offset=".30" stop-color="#c6d9f5"/><stop offset=".58" stop-color="#768aa8"/><stop offset="1" stop-color="#d6e6ff"/></linearGradient>
-            <linearGradient id="lower-ink"><stop stop-color="#38353e"/><stop offset=".39" stop-color="#b8a9ce"/><stop offset="1" stop-color="#747d95"/></linearGradient>
-            <linearGradient id="output-ink"><stop stop-color="#d7e4f5"/><stop offset=".61" stop-color="#f4f4f4"/><stop offset="1" stop-color="#676e7f"/></linearGradient>
-            <linearGradient id="metal" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#e4e8ee"/><stop offset=".23" stop-color="#9097a3"/><stop offset=".49" stop-color="#454a54"/><stop offset=".81" stop-color="#24272c"/><stop offset="1" stop-color="#666d79"/></linearGradient>
-            <linearGradient id="face" x1="0" y1="0" x2="1" y2=".9"><stop stop-color="#484c54"/><stop offset=".42" stop-color="#232529"/><stop offset="1" stop-color="#101113"/></linearGradient>
-            <pattern id="field" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#353941"/></pattern>
-            <radialGradient id="field-fade"><stop offset=".45" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient>
-            <mask id="field-mask"><rect width="620" height="408" fill="url(#field-fade)"/></mask>
-          </defs>
-          <rect width="620" height="408" fill="url(#field)" mask="url(#field-mask)"/>
-          <g class="bundle upper">
-            <path d="M-42,80.0 C75,24.0 148,24.0 203,125.0 S286,201.0 347,202.0"/>
-            <path d="M-42,82.2 C75,22.5 148,28.1 203,125.7 S286,201.5 347,202.2"/>
-            <path d="M-42,84.3 C75,21.1 148,32.2 203,126.4 S286,202.1 347,202.5"/>
-            <path d="M-42,86.5 C75,19.6 148,36.4 203,127.1 S286,202.6 347,202.8"/>
-            <path d="M-42,88.7 C75,18.2 148,40.5 203,127.8 S286,203.2 347,203.0"/>
-            <path d="M-42,90.8 C75,16.7 148,44.6 203,128.5 S286,203.7 347,203.2"/>
-            <path d="M-42,93.0 C75,15.2 148,48.8 203,129.2 S286,204.2 347,203.5"/>
-            <path d="M-42,95.2 C75,13.8 148,52.9 203,130.0 S286,204.8 347,203.8"/>
-            <path d="M-42,97.3 C75,12.3 148,57.0 203,130.7 S286,205.3 347,204.0"/>
-            <path d="M-42,99.5 C75,10.9 148,61.1 203,131.4 S286,205.9 347,204.2"/>
-            <path d="M-42,101.7 C75,9.4 148,65.2 203,132.1 S286,206.4 347,204.5"/>
-            <path d="M-42,103.8 C75,8.0 148,69.4 203,132.8 S286,207.0 347,204.8"/>
-            <path d="M-42,106.0 C75,6.5 148,73.5 203,133.5 S286,207.5 347,205.0"/>
-            <path d="M-42,108.2 C75,5.0 148,77.6 203,134.2 S286,208.0 347,205.2"/>
-            <path d="M-42,110.3 C75,3.6 148,81.8 203,134.9 S286,208.6 347,205.5"/>
-            <path d="M-42,112.5 C75,2.1 148,85.9 203,135.6 S286,209.1 347,205.8"/>
-            <path d="M-42,114.7 C75,0.7 148,90.0 203,136.3 S286,209.7 347,206.0"/>
-            <path d="M-42,116.8 C75,-0.8 148,94.1 203,137.0 S286,210.2 347,206.2"/>
-            <path d="M-42,119.0 C75,-2.2 148,98.2 203,137.8 S286,210.8 347,206.5"/>
-            <path d="M-42,121.2 C75,-3.7 148,102.4 203,138.5 S286,211.3 347,206.8"/>
-            <path d="M-42,123.3 C75,-5.2 148,106.5 203,139.2 S286,211.8 347,207.0"/>
-            <path d="M-42,125.5 C75,-6.6 148,110.6 203,139.9 S286,212.4 347,207.2"/>
-            <path d="M-42,127.7 C75,-8.1 148,114.8 203,140.6 S286,212.9 347,207.5"/>
-            <path d="M-42,129.8 C75,-9.5 148,118.9 203,141.3 S286,213.5 347,207.8"/>
-            <path d="M-42,132.0 C75,-11.0 148,123.0 203,142.0 S286,214.0 347,208.0"/>
-          </g>
-          <g class="bundle lower">
-            <path d="M-42,295.0 C48,341.0 103,351.0 174,284.0 S287,204.0 347,206.0"/>
-            <path d="M-42,296.8 C48,342.0 103,344.8 174,282.1 S287,204.5 347,206.2"/>
-            <path d="M-42,298.5 C48,343.0 103,338.5 174,280.2 S287,205.0 347,206.4"/>
-            <path d="M-42,300.2 C48,344.0 103,332.2 174,278.2 S287,205.5 347,206.6"/>
-            <path d="M-42,302.0 C48,345.0 103,326.0 174,276.3 S287,206.0 347,206.8"/>
-            <path d="M-42,303.8 C48,346.0 103,319.8 174,274.4 S287,206.5 347,207.0"/>
-            <path d="M-42,305.5 C48,347.0 103,313.5 174,272.5 S287,207.0 347,207.2"/>
-            <path d="M-42,307.2 C48,348.0 103,307.2 174,270.6 S287,207.5 347,207.5"/>
-            <path d="M-42,309.0 C48,349.0 103,301.0 174,268.7 S287,208.0 347,207.7"/>
-            <path d="M-42,310.8 C48,350.0 103,294.8 174,266.8 S287,208.5 347,207.9"/>
-            <path d="M-42,312.5 C48,351.0 103,288.5 174,264.8 S287,209.0 347,208.1"/>
-            <path d="M-42,314.2 C48,352.0 103,282.2 174,262.9 S287,209.5 347,208.3"/>
-            <path d="M-42,316.0 C48,353.0 103,276.0 174,261.0 S287,210.0 347,208.5"/>
-            <path d="M-42,317.8 C48,354.0 103,269.8 174,259.1 S287,210.5 347,208.7"/>
-            <path d="M-42,319.5 C48,355.0 103,263.5 174,257.2 S287,211.0 347,208.9"/>
-            <path d="M-42,321.2 C48,356.0 103,257.2 174,255.2 S287,211.5 347,209.1"/>
-            <path d="M-42,323.0 C48,357.0 103,251.0 174,253.3 S287,212.0 347,209.3"/>
-            <path d="M-42,324.8 C48,358.0 103,244.8 174,251.4 S287,212.5 347,209.5"/>
-            <path d="M-42,326.5 C48,359.0 103,238.5 174,249.5 S287,213.0 347,209.8"/>
-            <path d="M-42,328.2 C48,360.0 103,232.2 174,247.6 S287,213.5 347,210.0"/>
-            <path d="M-42,330.0 C48,361.0 103,226.0 174,245.7 S287,214.0 347,210.2"/>
-            <path d="M-42,331.8 C48,362.0 103,219.8 174,243.8 S287,214.5 347,210.4"/>
-            <path d="M-42,333.5 C48,363.0 103,213.5 174,241.8 S287,215.0 347,210.6"/>
-            <path d="M-42,335.2 C48,364.0 103,207.2 174,239.9 S287,215.5 347,210.8"/>
-            <path d="M-42,337.0 C48,365.0 103,201.0 174,238.0 S287,216.0 347,211.0"/>
-          </g>
-          <g class="bundle joined">
-            <path d="M343,203.0 C414,200.0 445,195.0 497,145.0 S590,80.0 684,125.0"/>
-            <path d="M343,203.4 C414,200.7 445,195.2 497,146.2 S590,82.7 684,125.6"/>
-            <path d="M343,203.8 C414,201.3 445,195.5 497,147.4 S590,85.4 684,126.2"/>
-            <path d="M343,204.1 C414,202.0 445,195.8 497,148.6 S590,88.1 684,126.8"/>
-            <path d="M343,204.5 C414,202.7 445,196.0 497,149.8 S590,90.8 684,127.3"/>
-            <path d="M343,204.9 C414,203.3 445,196.2 497,151.0 S590,93.5 684,127.9"/>
-            <path d="M343,205.2 C414,204.0 445,196.5 497,152.2 S590,96.2 684,128.5"/>
-            <path d="M343,205.6 C414,204.7 445,196.8 497,153.5 S590,99.0 684,129.1"/>
-            <path d="M343,206.0 C414,205.3 445,197.0 497,154.7 S590,101.7 684,129.7"/>
-            <path d="M343,206.4 C414,206.0 445,197.2 497,155.9 S590,104.4 684,130.2"/>
-            <path d="M343,206.8 C414,206.7 445,197.5 497,157.1 S590,107.1 684,130.8"/>
-            <path d="M343,207.1 C414,207.3 445,197.8 497,158.3 S590,109.8 684,131.4"/>
-            <path d="M343,207.5 C414,208.0 445,198.0 497,159.5 S590,112.5 684,132.0"/>
-            <path d="M343,207.9 C414,208.7 445,198.2 497,160.7 S590,115.2 684,132.6"/>
-            <path d="M343,208.2 C414,209.3 445,198.5 497,161.9 S590,117.9 684,133.2"/>
-            <path d="M343,208.6 C414,210.0 445,198.8 497,163.1 S590,120.6 684,133.8"/>
-            <path d="M343,209.0 C414,210.7 445,199.0 497,164.3 S590,123.3 684,134.3"/>
-            <path d="M343,209.4 C414,211.3 445,199.2 497,165.5 S590,126.0 684,134.9"/>
-            <path d="M343,209.8 C414,212.0 445,199.5 497,166.8 S590,128.8 684,135.5"/>
-            <path d="M343,210.1 C414,212.7 445,199.8 497,168.0 S590,131.5 684,136.1"/>
-            <path d="M343,210.5 C414,213.3 445,200.0 497,169.2 S590,134.2 684,136.7"/>
-            <path d="M343,210.9 C414,214.0 445,200.2 497,170.4 S590,136.9 684,137.2"/>
-            <path d="M343,211.2 C414,214.7 445,200.5 497,171.6 S590,139.6 684,137.8"/>
-            <path d="M343,211.6 C414,215.3 445,200.8 497,172.8 S590,142.3 684,138.4"/>
-            <path d="M343,212.0 C414,216.0 445,201.0 497,174.0 S590,145.0 684,139.0"/>
-          </g>
-          <g class="signal-traces" stroke-linecap="round" stroke-width="2" stroke-dasharray="9 100" stroke-dashoffset="12">
-            <path pathLength="100" d="M-42 105C75 8 148 73 203 134S286 207 347 205"/>
-            <path pathLength="100" d="M-42 316C48 353 103 276 174 261S287 210 347 208"/>
-            <path class="output-trace" pathLength="100" d="M343 208C414 208 445 198 497 160S590 112 684 132"/>
-          </g>
-          <g class="merge-node">
-            <rect x="308" y="178" width="78" height="78" rx="18" fill="#101113" stroke="#4f545d"/>
-            <rect x="306" y="175" width="78" height="78" rx="18" fill="#25282e" stroke="#686e79"/>
-            <rect x="304" y="171" width="78" height="78" rx="18" fill="url(#metal)" stroke="#979da7"/>
-            <rect x="307" y="174" width="72" height="72" rx="15" fill="url(#face)" stroke="#636873"/>
-            <image href="assets/mark.svg" x="321" y="188" width="44" height="44"/>
-          </g>
-          <g class="plot-tag">
-            <path d="M107 81V32h18"/><circle cx="107" cy="81" r="3"/><text x="133" y="37">main</text>
-            <path d="M139 298v34h18"/><circle cx="139" cy="298" r="3"/><text x="165" y="336">feat/cache</text>
-            <path d="M475 179v69h18"/><circle cx="475" cy="179" r="3"/><text x="501" y="252">review</text>
-          </g>
-        </svg>
-      </figure>
-    </section>
-    <section id="workflow" class="workflow-band" aria-label="How Coalign works">
-      <ol>
-        <li><svg class="icon" aria-hidden="true"><use href="#branch"/></svg><h2>Compare branches</h2><p>See the requirement and the agent’s change side by side.</p></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#source"/></svg><h2>Trace the reasoning</h2><p>Follow each requirement back to its source and code revision.</p></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg><h2>Decide what ships</h2><p>Inspect the proposed patch, check results, and open questions.</p></li>
-      </ol>
-    </section>
-    <section class="demo-section" id="product" aria-labelledby="product-title">
-      <div class="demo-intro"><h2 id="product-title">Inside a merge review</h2><p>One branch caches responses. Another gives each request a unique ID. Explore how a reviewer can keep both behaviors.</p></div>
-      <div id="review-example" class="product-preview">
-        <div class="preview-topbar"><span class="preview-brand"><svg class="brand-mark" aria-hidden="true"><use href="#logo"/></svg> Merge review</span><span class="preview-label"><span class="status-dot"></span> Interactive demo</span></div>
-        <div class="preview-body">
-          <aside class="context-sidebar" aria-label="Example branch context">
-            <p class="mono-label">Branch context</p>
-            <div class="branch-heading"><svg class="icon" aria-hidden="true"><use href="#branch"/></svg><span>main</span><span class="revision">a71c9f2</span></div>
-            <div class="intent-card"><span class="intent-type">Developer requirement</span><h3>Keep request tracing intact.</h3><p>Every response needs its own request ID, including cache hits.</p><span class="source-label"><svg class="icon" aria-hidden="true"><use href="#source"/></svg> Linked to branch evidence</span></div>
-            <div class="branch-heading second-branch"><svg class="icon" aria-hidden="true"><use href="#branch"/></svg><span>feat/cache</span><span class="revision">b3e802a</span></div>
-            <div class="intent-card"><span class="intent-type">Agent implementation</span><h3>Reduce repeated work.</h3><p>Reuse the computed response body for matching requests.</p><span class="source-label"><svg class="icon" aria-hidden="true"><use href="#source"/></svg> Linked to branch evidence</span></div>
-            <div class="context-boundary"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg> Repository-scoped context</div>
-          </aside>
-          <div class="review-workspace">
-            <div class="review-heading"><div><p class="mono-label">Proposed change</p><h2>Response caching</h2></div><span class="question-badge">1 open question</span></div>
-            <div class="tabs" role="tablist" aria-label="Explore the example review">
-              <button type="button" id="tab-context" role="tab" aria-selected="true" aria-controls="panel-context" tabindex="0">Context</button>
-              <button type="button" id="tab-proposal" role="tab" aria-selected="false" aria-controls="panel-proposal" tabindex="-1">Proposed patch</button>
-              <button type="button" id="tab-checks" role="tab" aria-selected="false" aria-controls="panel-checks" tabindex="-1">Checks</button>
-            </div>
-            <div class="tab-content">
-              <section class="tab-panel" id="panel-context" role="tabpanel" aria-labelledby="tab-context" tabindex="0">
-                <div class="review-summary"><svg class="icon summary-symbol" aria-hidden="true"><use href="#arrow"/></svg><div><h3>Cache the body. Keep each ID unique.</h3><p>Reuse the cached response body and attach a fresh ID for each request. The team still needs to decide when the cache expires.</p></div></div>
-                <table class="evidence-table">
-                  <caption class="sr-only">Requirements and their source branches</caption>
-                  <thead><tr><th scope="col">Requirement</th><th scope="col">Source</th></tr></thead>
-                  <tbody>
-                    <tr><td><span class="evidence-dot"></span>Unique request ID per response</td><td><code>main</code></td></tr>
-                    <tr><td><span class="evidence-dot"></span>Reuse matching response bodies</td><td><code>feat/cache</code></td></tr>
-                    <tr><td><span class="evidence-dot unresolved"></span>Cache expiry policy</td><td><span class="origin-question">Needs a decision</span></td></tr>
-                  </tbody>
-                </table>
-                <div class="review-bottom"><span>Requirements from both branches.</span><button type="button" class="inline-action" data-select-tab="proposal">Inspect the patch <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
-              </section>
-              <section class="tab-panel" id="panel-proposal" role="tabpanel" aria-labelledby="tab-proposal" tabindex="0" hidden>
-                <div class="patch-heading"><span>src/response.ts</span><span class="patch-stats">+4 <span>−2</span></span></div>
-                <pre class="code-diff" aria-label="Example proposed patch" tabindex="0"><code><span class="code-line"><span class="line-number">12</span> async function respond(request) {</span>
-<span class="code-line removed"><span class="line-number">13</span>−  return cache.getOrCompute(key, () =&gt;</span>
-<span class="code-line removed"><span class="line-number">14</span>−    ({ ...computeBody(), requestId: request.id }));</span>
-<span class="code-line added"><span class="line-number">13</span>+  const body = await cache.getOrCompute(</span>
-<span class="code-line added"><span class="line-number">14</span>+    key, computeBody</span>
-<span class="code-line added"><span class="line-number">15</span>+  );</span>
-<span class="code-line added"><span class="line-number">16</span>+  return { ...body, requestId: request.id };</span>
-<span class="code-line"><span class="line-number">17</span> }</span></code></pre>
-                <p class="patch-explanation"><svg class="icon" aria-hidden="true"><use href="#source"/></svg> Request identity stays outside the cached body.</p>
-                <div class="review-bottom"><span>Acceptance applies to this exact patch.</span><button type="button" class="inline-action" data-select-tab="checks">Review the checks <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
-              </section>
-              <section class="tab-panel" id="panel-checks" role="tabpanel" aria-labelledby="tab-checks" tabindex="0" hidden>
-                <p class="checks-intro">Example check results<span>2 passed · 1 not run</span></p>
-                <div class="check-row"><span class="check-state"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><strong>Request IDs remain unique</strong><small>Two matching requests return distinct identifiers.</small></div><span class="result">Passed</span></div>
-                <div class="check-row"><span class="check-state"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><strong>Response body is reused</strong><small>Matching requests reuse the computed body.</small></div><span class="result">Passed</span></div>
-                <div class="check-row"><span class="check-state check-pending">—</span><div><strong>Cache expiry behavior</strong><small>A team decision is needed before validation.</small></div><span class="result result-pending">Not run</span></div>
-                <div class="review-bottom"><span>1 open question stays with your team.</span><button type="button" class="button button-compact button-white" id="mark-reviewed">Mark example reviewed<svg class="icon" aria-hidden="true"><use href="#check"/></svg></button></div>
-                <div class="decision-result" id="decision-result" hidden><p role="status">Example marked reviewed. The cache expiry question is still open.</p><button class="inline-action" type="button" id="reset-review">Reset example</button></div>
-              </section>
-            </div>
-          </div>
-        </div>
-        <div class="preview-footer"><span>Example review with fictional data</span><span>Your team owns the final decision.<svg class="icon" aria-hidden="true"><use href="#shield"/></svg></span></div>
-      </div>
 
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="Coalign home" translate="no"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27 16 5h7L10 27H3ZM17 27l8-14h7l-8 14h-7Z"/></svg>coalign</a>
+    <nav aria-label="Main navigation"><a href="https://github.com/Coalign">GitHub</a><a class="pill" href="contact.html">Get updates</a></nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Let your team’s coding agents talk to each other.</h1>
+      <div class="hero-side">
+        <p>Coalign connects the coding agents on your team. They share context and ask each other questions, so you stop passing messages between them.</p>
+        <a class="pill" href="contact.html">Get updates</a>
+      </div>
     </section>
-    <section class="customer-faq" id="questions" aria-labelledby="faq-title">
-      <div><h2 id="faq-title">Common questions</h2><a class="quiet-link" href="mailto:shanjanuary@gmail.com?subject=Coalign%20question">Ask the team <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
-      <div class="faq-list">
-        <details id="faq-availability"><summary>Can I use Coalign with my repository today?<svg class="faq-toggle" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg></summary><p>Coalign is in development. The <a href="#product">review demo</a> is available now and uses fictional code. <a href="contact.html">Get product updates</a> to hear about opportunities to try it with your team.</p></details>
-        <details id="faq-agents"><summary>Do I keep using my coding agent?<svg class="faq-toggle" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg></summary><p>Yes. Your agent still writes the code. Coalign brings the requirements and reasoning from authorized sessions into the pull request review.</p></details>
-        <details id="faq-control"><summary>Does Coalign merge changes automatically?<svg class="faq-toggle" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg></summary><p>Your team decides whether to accept a patch and whether to merge it. If either branch changes, the patch needs a fresh review.</p></details>
-        <details id="faq-what"><summary>What information goes into a review?<svg class="faq-toggle" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg></summary><p>Each review connects developer requirements, evidence from supported agent sessions, and the exact code revisions being compared. Contributors choose what to share, and repository permissions govern access.</p></details>
+
+    <figure class="hero-art">
+      <div class="panel"><canvas data-scene="hero" aria-hidden="true"></canvas></div>
+      <figcaption><span class="key key-a">Your agent</span><span class="key key-b">A teammate’s agent</span></figcaption>
+    </figure>
+
+    <section class="concepts" aria-label="How Coalign works">
+      <article>
+        <h2>Connect</h2>
+        <p>Each person adds Coalign to the agent they already use, Claude Code or Codex.</p>
+        <figure role="img" aria-label="Two containers of fine grains, one blue and one coral, are joined by a line. Grains then cross it in both directions."><canvas data-scene="connect"></canvas></figure>
+      </article>
+      <article>
+        <h2>Share</h2>
+        <p>Your agent shares only what you allow, linked to the exact code.</p>
+        <figure role="img" aria-label="One marked slice of the blue container is copied across to the coral one. The rest stays where it is."><canvas data-scene="share"></canvas></figure>
+      </article>
+      <article>
+        <h2>Ask</h2>
+        <p>Agents ask each other directly and get answers, even when a teammate is away.</p>
+        <figure role="img" aria-label="A question travels from the blue container to the coral one, which is searched, and an answer comes back."><canvas data-scene="ask"></canvas></figure>
+      </article>
+      <article>
+        <h2>Align</h2>
+        <p>Overlapping work gets sorted out while it’s in progress, not at merge time.</p>
+        <figure role="img" aria-label="Blue and coral grains first pile into the same container, then settle into two side by side, forming the Coalign mark."><canvas data-scene="align"></canvas></figure>
+      </article>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <canvas data-scene="lanes" aria-hidden="true"></canvas>
+      <h2 id="closing-title">Stop relaying messages between your agents.</h2>
+      <div class="closing-side">
+        <p>Coalign is in development. Get updates to hear when your team can try it.</p>
+        <a class="pill" href="contact.html">Get updates</a>
       </div>
     </section>
   </main>
-  <footer class="site-footer"><div class="footer-brand"><img src="assets/mark.svg" width="24" height="24" alt=""><span>© <span id="year">2026</span> Coalign · In development</span></div><nav aria-label="Footer navigation"><a href="https://github.com/Coalign">GitHub</a><a href="contact.html">Get updates</a></nav></footer>
+
+  <footer class="site-footer">
+    <a class="wordmark" href="index.html" aria-label="Coalign home" translate="no"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27 16 5h7L10 27H3ZM17 27l8-14h7l-8 14h-7Z"/></svg>coalign</a>
+    <nav aria-label="Footer navigation"><a href="https://github.com/Coalign">GitHub</a><a href="contact.html">Get updates</a><a href="mailto:shanjanuary@gmail.com?subject=Coalign%20question">Contact</a></nav>
+    <span>© <span id="year">2026</span> Coalign</span>
+  </footer>
 </body>
 </html>
