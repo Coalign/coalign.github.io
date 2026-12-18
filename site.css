@@ -221,3 +221,36 @@ nav a:not(.pill):hover { text-decoration: underline; text-underline-offset: 4px;
 #demo { display: none; }
 #demo:target { display: grid; }
 #demo:target + .hero { display: none; }
+
+/* Keep skip navigation within the active contact view. */
+.demo-skip, body:has(#demo:target) > .skip-link[href="#main"] { display: none; }
+body:has(#demo:target) > .demo-skip { display: block; }
+#checkout:focus { outline-offset: 6px; }
+#hero-title { font-size: clamp(32px, 3.7vw, 52px); line-height: 1.1; letter-spacing: -.042em; }
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 20px; margin-top: 20px; }
+.hero-actions .pill { margin: 0; }
+.example-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.example-link:hover, .example summary:hover { color: var(--a); }
+.hero-art { position: relative; }
+.motion-control {
+  position: absolute; right: 12px; bottom: 12px; z-index: 1;
+  display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #ddd;
+  border-radius: 8px; background: var(--paper); color: var(--ink);
+  font: 500 13px var(--sans); cursor: pointer;
+}
+.hero-art:has(figcaption) .motion-control { bottom: 52px; }
+.motion-control.paused .pause, .motion-control:not(.paused) .play { display: none; }
+.motion-control:hover { background: var(--pill); }
+.signup-success:focus-visible { outline: 2px solid var(--a); }
+.signup input[type="email"] { font-size: 16px; }
+@media (max-width: 480px) {
+  .site-header nav { gap: 12px; }
+  .site-header { gap: 8px; }
+  .hero-actions { gap: 2px 14px; }
+  .hero-art figcaption { flex-wrap: wrap; }
+  .site-footer nav { flex-wrap: wrap; }
+  .hero-side, .closing-side { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pill, .signup input[type="email"] { transition: none; }
+}

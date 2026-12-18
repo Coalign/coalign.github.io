@@ -16,9 +16,8 @@
       emailLink.href = `mailto:shanjanuary@gmail.com?subject=${encodeURIComponent('Coalign updates signup')}&body=${encodeURIComponent(body)}`;
       emailLink.hidden = false;
       success.querySelector('h2').textContent = 'Send your email to finish.';
-      success.querySelector('p').textContent = 'Your signup request opens in your mail app. Send that email to ask for Coalign updates. Your address hasn’t been added automatically.';
+      success.querySelector('p').textContent = 'Open the draft and send it to request updates. Your address hasn’t been added yet.';
       form.hidden = true; success.hidden = false; success.focus();
-      window.location.assign(emailLink.href);
       return;
     }
     submitting = true; submit.disabled = true; label.textContent = 'Saving…';
@@ -55,6 +54,7 @@
   });
   input.addEventListener('input', () => { input.removeAttribute('aria-invalid'); error.hidden = true; });
   document.getElementById('signup-reset').addEventListener('click', () => {
-    success.hidden = true; form.hidden = false; form.reset(); document.getElementById('signup-email-request').hidden = true; input.focus();
+    success.hidden = true; form.hidden = false; form.reset(); const link = document.getElementById('signup-email-request');
+    link.hidden = true; link.removeAttribute('href'); input.focus();
   });
 })();

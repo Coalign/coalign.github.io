@@ -5,14 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Explore how two developers can share approved context between coding agents and catch conflicting changes before review. Request a Coalign demo.">
-  <meta property="og:title" content="Coalign — Shared context for your team’s coding agents">
+  <meta property="og:title" content="Coalign — Catch conflicting changes before code review">
   <meta property="og:description" content="Explore how two developers can share approved context between coding agents and catch conflicting changes before review. Request a Coalign demo.">
   <meta property="og:type" content="website">
-  <title>Coalign — Shared context for your team’s coding agents</title>
+  <meta property="og:image" content="https://coalign.github.io/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Coalign — Catch conflicting changes before code review.">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Coalign — Catch conflicting changes before code review</title>
   <link rel="icon" href="assets/favicon.svg?v=logo-2" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/geist-variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="site.css?v=2">
-  <script src="art.js?v=1" defer></script>
+  <link rel="stylesheet" href="site.css?v=3">
+  <script src="art.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -26,17 +31,26 @@
     <section class="hero" aria-labelledby="hero-title">
       <h1 id="hero-title">Catch conflicting changes before code review.</h1>
       <div class="hero-side">
-        <p>When two developers change the same feature, their coding agents need the same plan. Coalign lets them ask questions using work each developer approves.</p>
-        <a class="pill pill-solid" href="contact.html#demo">Request a demo</a>
+        <p>Two developers can change the same feature and still make different assumptions. Coalign lets their coding agents ask each other questions about work each developer has approved.</p>
+        <div class="hero-actions">
+          <a class="pill pill-solid" href="contact.html#demo">Request a demo</a>
+          <a class="example-link" href="#checkout">See an example</a>
+        </div>
       </div>
     </section>
 
     <figure class="hero-art">
+      <button type="button" class="motion-control" hidden aria-label="Pause animations">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+          <path class="pause" d="M4 3h3v12H4zM11 3h3v12h-3z"/>
+          <path class="play" d="M4 2v14l12-7z"/>
+        </svg>
+      </button>
       <div class="panel"><canvas data-scene="hero" aria-hidden="true"></canvas></div>
       <figcaption><span class="key key-a">Your agent</span><span class="key key-b">A teammate’s agent</span></figcaption>
     </figure>
 
-    <section class="hero example" aria-labelledby="example-title">
+    <section id="checkout" tabindex="-1" class="hero example" aria-labelledby="example-title">
       <h2 id="example-title">One checkout, two branches</h2>
       <div class="hero-side">
         <p>Imagine one founder changing the payments API while the other builds the checkout page. Both branches pass their own tests.</p>
@@ -44,7 +58,7 @@
           <summary>See what the agents ask before merge</summary>
           <p><strong>Checkout agent</strong> Is the total in dollars or cents?</p>
           <p><strong>Payments agent</strong> The approved API change uses cents. Send 1200 for a $12 order.</p>
-          <p>The founders can now add a shared test for a $12 checkout before shipping a change that would charge 12 cents.</p>
+          <p>The founders add a test together. A $12 checkout must send 1200 cents to the API. Sending 12 would charge just 12 cents.</p>
         </details>
       </div>
     </section>
