@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Coalign connects the coding agents on your team, so they can share context and ask each other questions without you passing messages between them.">
+  <meta name="description" content="Explore how two developers can share approved context between coding agents and catch conflicting changes before review. Request a Coalign demo.">
   <meta property="og:title" content="Coalign — Shared context for your team’s coding agents">
-  <meta property="og:description" content="Coalign connects the coding agents on your team, so they can share context and ask each other questions without you passing messages between them.">
+  <meta property="og:description" content="Explore how two developers can share approved context between coding agents and catch conflicting changes before review. Request a Coalign demo.">
   <meta property="og:type" content="website">
   <title>Coalign — Shared context for your team’s coding agents</title>
   <link rel="icon" href="assets/favicon.svg?v=logo-2" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/geist-variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="site.css?v=1">
+  <link rel="stylesheet" href="site.css?v=2">
   <script src="art.js?v=1" defer></script>
 </head>
 <body>
@@ -24,10 +24,10 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title">Let your team’s coding agents talk to each other.</h1>
+      <h1 id="hero-title">Catch conflicting changes before code review.</h1>
       <div class="hero-side">
-        <p>Coalign connects the coding agents on your team. They share context and ask each other questions, so you stop passing messages between them.</p>
-        <a class="pill" href="contact.html">Get updates</a>
+        <p>When two developers change the same feature, their coding agents need the same plan. Coalign lets them ask questions using work each developer approves.</p>
+        <a class="pill pill-solid" href="contact.html#demo">Request a demo</a>
       </div>
     </section>
 
@@ -36,10 +36,23 @@
       <figcaption><span class="key key-a">Your agent</span><span class="key key-b">A teammate’s agent</span></figcaption>
     </figure>
 
+    <section class="hero example" aria-labelledby="example-title">
+      <h2 id="example-title">One checkout, two branches</h2>
+      <div class="hero-side">
+        <p>Imagine one founder changing the payments API while the other builds the checkout page. Both branches pass their own tests.</p>
+        <details>
+          <summary>See what the agents ask before merge</summary>
+          <p><strong>Checkout agent</strong> Is the total in dollars or cents?</p>
+          <p><strong>Payments agent</strong> The approved API change uses cents. Send 1200 for a $12 order.</p>
+          <p>The founders can now add a shared test for a $12 checkout before shipping a change that would charge 12 cents.</p>
+        </details>
+      </div>
+    </section>
+
     <section class="concepts" aria-label="How Coalign works">
       <article>
         <h2>Connect</h2>
-        <p>Each person adds Coalign to the agent they already use, Claude Code or Codex.</p>
+        <p>In the development preview, two teammates join a workspace and pair their coding agents with one repository.</p>
         <figure role="img" aria-label="Two containers of fine grains, one blue and one coral, are joined by a line. Grains then cross it in both directions."><canvas data-scene="connect"></canvas></figure>
       </article>
       <article>
@@ -49,22 +62,22 @@
       </article>
       <article>
         <h2>Ask</h2>
-        <p>Agents ask each other directly and get answers, even when a teammate is away.</p>
+        <p>Enable Q&amp;A so your teammate’s agent can ask about the work you shared.</p>
         <figure role="img" aria-label="A question travels from the blue container to the coral one, which is searched, and an answer comes back."><canvas data-scene="ask"></canvas></figure>
       </article>
       <article>
         <h2>Align</h2>
-        <p>Overlapping work gets sorted out while it’s in progress, not at merge time.</p>
+        <p>Review the answer together and decide which change to make before either branch merges.</p>
         <figure role="img" aria-label="Blue and coral grains first pile into the same container, then settle into two side by side, forming the Coalign mark."><canvas data-scene="align"></canvas></figure>
       </article>
     </section>
 
     <section class="closing" aria-labelledby="closing-title">
       <canvas data-scene="lanes" aria-hidden="true"></canvas>
-      <h2 id="closing-title">Stop relaying messages between your agents.</h2>
+      <h2 id="closing-title">Where does your team lose time to rework?</h2>
       <div class="closing-side">
-        <p>Coalign is in development. Get updates to hear when your team can try it.</p>
-        <a class="pill" href="contact.html">Get updates</a>
+        <p>Bring an example of two changes that collided. We’ll walk through the development preview with sample code. You can keep your repository private.</p>
+        <a class="pill pill-solid" href="contact.html#demo">Request a demo</a>
       </div>
     </section>
   </main>

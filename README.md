@@ -6,4 +6,4 @@ The development repository is maintained separately. This repository contains th
 
 The site is two static pages with no build step: `index.html` (home) and `contact.html` (updates), sharing `site.css` and `art.js`. `art.js` draws every animation on canvas; the two agent colours come from `--a` and `--b` in `site.css`.
 
-Contact actions open the updates page. Because Pages cannot run the local signup database, the published form opens an email request to Coalign; visitors must send the email to request updates. It does not claim to save an address automatically. Local SQLite storage and CSV exports remain private and are not deployed.
+Demo links open `contact.html#demo`, which offers an email draft and a plain address for webmail users. Update links open `contact.html`. Because Pages cannot run the local signup database, the published form opens an email request to Coalign; visitors must send the email to request updates. It does not claim to save an address automatically. Local SQLite storage and CSV exports remain private and are not deployed.
