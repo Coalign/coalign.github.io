@@ -16,9 +16,9 @@
   <title>Demo and updates — Coalign</title>
   <link rel="icon" href="assets/favicon.svg?v=logo-2" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/geist-variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="site.css?v=3">
+  <link rel="stylesheet" href="site.css?v=4">
   <script src="art.js?v=2" defer></script>
-  <script src="contact.js?v=light-2" defer></script>
+  <script src="contact.js?v=light-3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -30,18 +30,18 @@
   </header>
 
   <main id="main">
-    <section id="demo" class="hero" aria-labelledby="demo-title">
+    <section id="demo" tabindex="-1" class="hero" aria-labelledby="demo-title">
       <h1 id="demo-title">Request a Coalign demo.</h1>
       <div class="hero-side">
-        <p>See how two founders share a code change and check what their agents can see. Tell us which tools you use and where your team runs into rework. Please leave out private code.</p>
-        <a class="pill pill-solid" href="mailto:shanjanuary@gmail.com?subject=Coalign%20demo%20request&amp;body=I%27d%20like%20a%20demo%20of%20Coalign.%0AOur%20team%20uses%20...%0AWe%20run%20into%20rework%20when%20...">Email a demo request</a>
-        <p class="signup-note">Or write to shanjanuary@gmail.com with the subject “Coalign demo request”.</p>
+        <p>See two developers connect their agents, share a change and check an answer against the code. We’ll use a sample project.</p>
+        <a class="pill pill-solid" href="mailto:shanjanuary@gmail.com?subject=Coalign%20demo%20request&amp;body=I%27d%20like%20a%20demo%20of%20Coalign.%0AOur%20team%20uses%20...%0AWe%20run%20into%20rework%20when%20...">Open demo request in email</a>
+        <p class="signup-note">Send the draft to request your demo. If your mail app doesn’t open, email <strong>shanjanuary@gmail.com</strong> with the subject “Coalign demo request”.</p>
       </div>
     </section>
     <section class="hero" aria-labelledby="signup-title">
       <h1 id="signup-title">Get Coalign updates.</h1>
       <div class="hero-side">
-        <p>Product news, notes on agent collaboration, and ways to try Coalign with your team. We write only when there is something to say.</p>
+        <p>Get occasional emails about new features and opportunities to try Coalign with your team.</p>
         <div class="signup">
           <form id="updates-form" data-signup-mode="email" action="mailto:shanjanuary@gmail.com?subject=Coalign%20updates%20signup" method="post" enctype="text/plain">
             <label for="signup-email">Your email address</label>
@@ -51,7 +51,7 @@
             </div>
             <div class="signup-trap" aria-hidden="true"><label for="signup-website">Website</label><input id="signup-website" name="website" tabindex="-1" autocomplete="off"></div>
             <p id="signup-error" class="signup-error" role="alert" hidden></p>
-            <p id="signup-note" class="signup-note">You’ll review the email before sending it from your mail app.</p>
+            <p id="signup-note" class="signup-note">This prepares a draft. Send it from your mail app to request updates.</p>
           </form>
           <div id="signup-success" class="signup-success" role="status" tabindex="-1" hidden>
             <h2>Send your email to finish.</h2>

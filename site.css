@@ -73,7 +73,7 @@ nav a:not(.pill):hover { text-decoration: underline; text-underline-offset: 4px;
   display: grid;
   grid-template-columns: 46fr 54fr;
   gap: 24px;
-  padding-top: clamp(40px, 8.6vw, 124px);
+  padding-top: clamp(36px, 6vw, 84px);
 }
 .hero > * { min-width: 0; }
 .hero h1, .hero h2 { max-width: 15em; font-size: clamp(24px, 2.3vw, 28px); line-height: 1.28; letter-spacing: -.02em; }
@@ -212,7 +212,40 @@ nav a:not(.pill):hover { text-decoration: underline; text-underline-offset: 4px;
   body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
 }
 
-.example summary { cursor: pointer; padding-block: 12px; font-weight: 550; }
+#checkout { scroll-margin-top: 32px; }
+.example { align-items: start; margin-top: var(--gap); padding-top: 0; }
+.example h2, #demo-title, #signup-title {
+  font-size: clamp(30px, 3vw, 44px);
+  line-height: 1.14;
+  letter-spacing: -.037em;
+}
+.example h2 + p { margin-top: 16px; max-width: 36ch; color: var(--text); }
+.example-code { border-block: 1px solid var(--pill-hover); }
+.example-code div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  justify-content: space-between;
+  padding-block: 16px;
+}
+.example-code div + div { border-top: 1px solid var(--pill); }
+.example-code strong { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+.example-code strong::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--a); }
+.example-code div + div strong::before { background: var(--b); }
+.example code { font-size: 14px; font-variant-numeric: tabular-nums; }
+.example summary { cursor: pointer; padding-block: 16px; font-weight: 550; }
+.example details strong { display: block; color: var(--ink); font-weight: 550; }
+.example details p { max-width: 46ch; }
+.example .hero-side { max-width: 510px; }
+#signup-email[aria-invalid=true] { border-color: #b3291f; }
+#demo:focus { outline-offset: 5px; }
+@media (max-width: 760px) {
+  .example { gap: 26px; }
+  .example .hero-side { max-width: none; }
+  .example-code div { font-size: 14px; }
+  .example-code code { font-size: 12px; }
+}
 .example details p { margin-block: 12px; padding-left: 14px; border-left: 3px solid var(--a); }
 .example details p:nth-of-type(2) { border-color: var(--b); }
 .example details p:last-child { border: none; padding: 0; }
@@ -225,6 +258,7 @@ nav a:not(.pill):hover { text-decoration: underline; text-underline-offset: 4px;
 /* Keep skip navigation within the active contact view. */
 .demo-skip, body:has(#demo:target) > .skip-link[href="#main"] { display: none; }
 body:has(#demo:target) > .demo-skip { display: block; }
+body:has(#demo:target) > .demo-skip:not(:focus) { transform: translateY(-200%); }
 #checkout:focus { outline-offset: 6px; }
 #hero-title { font-size: clamp(32px, 3.7vw, 52px); line-height: 1.1; letter-spacing: -.042em; }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 20px; margin-top: 20px; }

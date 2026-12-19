@@ -7,6 +7,15 @@
   const success = document.getElementById('signup-success');
   const idleLabel = label.textContent;
   let submitting = false;
+  input.addEventListener('invalid', event => {
+    event.preventDefault();
+    input.setAttribute('aria-invalid', 'true');
+    error.textContent = input.validity.valueMissing
+      ? 'Enter the email address where you want to receive updates.'
+      : 'Check your email address. Use a format like name@company.com.';
+    error.hidden = false;
+    input.focus();
+  });
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (submitting || !form.reportValidity()) return;

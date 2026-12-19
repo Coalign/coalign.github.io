@@ -16,7 +16,7 @@
   <title>Coalign — Catch conflicting changes before code review</title>
   <link rel="icon" href="assets/favicon.svg?v=logo-2" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/geist-variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="site.css?v=3">
+  <link rel="stylesheet" href="site.css?v=4">
   <script src="art.js?v=2" defer></script>
 </head>
 <body>
@@ -31,7 +31,7 @@
     <section class="hero" aria-labelledby="hero-title">
       <h1 id="hero-title">Catch conflicting changes before code review.</h1>
       <div class="hero-side">
-        <p>Two developers can change the same feature and still make different assumptions. Coalign lets their coding agents ask each other questions about work each developer has approved.</p>
+        <p>Coalign lets Codex and Claude Code ask each other about changes across branches. You and your teammate choose which work to share.</p>
         <div class="hero-actions">
           <a class="pill pill-solid" href="contact.html#demo">Request a demo</a>
           <a class="example-link" href="#checkout">See an example</a>
@@ -51,14 +51,20 @@
     </figure>
 
     <section id="checkout" tabindex="-1" class="hero example" aria-labelledby="example-title">
-      <h2 id="example-title">One checkout, two branches</h2>
+      <div>
+        <h2 id="example-title">A $12 order. A 12¢ charge.</h2>
+        <p>One developer builds checkout in dollars. Another updates the payments API to expect cents. Both branches pass their tests.</p>
+      </div>
       <div class="hero-side">
-        <p>Imagine one founder changing the payments API while the other builds the checkout page. Both branches pass their own tests.</p>
+        <div class="example-code" aria-label="Example before the fix">
+          <div><strong>Checkout</strong><code>total = 12</code></div>
+          <div><strong>Payments API</strong><code>amount_in_cents = 12</code></div>
+        </div>
         <details>
-          <summary>See what the agents ask before merge</summary>
-          <p><strong>Checkout agent</strong> Is the total in dollars or cents?</p>
-          <p><strong>Payments agent</strong> The approved API change uses cents. Send 1200 for a $12 order.</p>
-          <p>The founders add a test together. A $12 checkout must send 1200 cents to the API. Sending 12 would charge just 12 cents.</p>
+          <summary>See how the agents catch the mismatch</summary>
+          <p><strong>Checkout agent</strong>Does the API expect dollars or cents?</p>
+          <p><strong>Payments agent</strong>The approved API change uses cents. Send 1200 for a $12 order.</p>
+          <p>The developers update checkout and add a test that checks the API receives <code>1200</code> for a $12 order.</p>
         </details>
       </div>
     </section>
@@ -66,17 +72,17 @@
     <section class="concepts" aria-label="How Coalign works">
       <article>
         <h2>Connect</h2>
-        <p>In the development preview, two teammates join a workspace and pair their coding agents with one repository.</p>
+        <p>Sign in with GitHub, invite a teammate and connect a repository you both use. Each of you pairs your own coding agent.</p>
         <figure role="img" aria-label="Two containers of fine grains, one blue and one coral, are joined by a line. Grains then cross it in both directions."><canvas data-scene="connect"></canvas></figure>
       </article>
       <article>
         <h2>Share</h2>
-        <p>Your agent shares only what you allow, linked to the exact code.</p>
+        <p>Review a short summary alongside the commit and file it describes. Choose how long your teammate can see it.</p>
         <figure role="img" aria-label="One marked slice of the blue container is copied across to the coral one. The rest stays where it is."><canvas data-scene="share"></canvas></figure>
       </article>
       <article>
         <h2>Ask</h2>
-        <p>Enable Q&amp;A so your teammate’s agent can ask about the work you shared.</p>
+        <p>Once you both allow questions, your agents can check assumptions against each other’s approved work.</p>
         <figure role="img" aria-label="A question travels from the blue container to the coral one, which is searched, and an answer comes back."><canvas data-scene="ask"></canvas></figure>
       </article>
       <article>
@@ -88,9 +94,9 @@
 
     <section class="closing" aria-labelledby="closing-title">
       <canvas data-scene="lanes" aria-hidden="true"></canvas>
-      <h2 id="closing-title">Where does your team lose time to rework?</h2>
+      <h2 id="closing-title">See Coalign in action.</h2>
       <div class="closing-side">
-        <p>Bring an example of two changes that collided. We’ll walk through the development preview with sample code. You can keep your repository private.</p>
+        <p>We’ll walk through the development preview using a sample repository. See what each agent can read and how to withdraw a shared summary.</p>
         <a class="pill pill-solid" href="contact.html#demo">Request a demo</a>
       </div>
     </section>
