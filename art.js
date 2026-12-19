@@ -16,6 +16,29 @@
     paper: token('--paper', '#ffffff'),
   };
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const control = document.querySelector('.motion-control');
+  let pausedAt = null, pausedDuration = 0;
+  const redraw = [];
+  if (control) {
+    const updateMotion = () => {
+      control.hidden = still.matches;
+      control.title = pausedAt === null ? 'Pause animations' : 'Resume animations';
+      control.setAttribute('aria-label', control.title);
+      control.classList.toggle('paused', pausedAt !== null);
+      redraw.forEach(sync => sync());
+    };
+    control.addEventListener('click', () => {
+      if (pausedAt === null) pausedAt = performance.now();
+      else {
+        pausedDuration += performance.now() - pausedAt;
+        pausedAt = null;
+      }
+      updateMotion();
+    });
+    still.addEventListener('change', updateMotion);
+    updateMotion();
+  }
+
   const TAU = Math.PI * 2;
 
   const clamp = (x, lo = 0, hi = 1) => (x < lo ? lo : x > hi ? hi : x);
@@ -701,15 +724,15 @@
       g.setTransform(ratio, 0, 0, ratio, 0, 0);
       g.clearRect(0, 0, w, h);
       g.globalAlpha = 1;
-      scene.draw(g, still.matches ? scene.still : (now - began) / 1000);
+      scene.draw(g, still.matches ? scene.still : ((pausedAt ?? now) - began - pausedDuration) / 1000);
     };
     const tick = (now) => {
       // These move slowly: about 60 frames a second is plenty, even on a faster screen.
       if (now - painted > 14) paint(now);
-      frame = visible && !still.matches ? requestAnimationFrame(tick) : 0;
+      frame = visible && !still.matches && pausedAt === null ? requestAnimationFrame(tick) : 0;
     };
     const sync = () => {
-      if (visible && !still.matches) {
+      if (visible && !still.matches && pausedAt === null) {
         if (!frame) frame = requestAnimationFrame(tick);
       } else {
         if (frame) cancelAnimationFrame(frame);
@@ -731,7 +754,8 @@
 
     new ResizeObserver(resize).observe(canvas);
     new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }, { rootMargin: '120px' }).observe(canvas);
-    still.addEventListener('change', sync);
+    if (control) redraw.push(sync);
+    else still.addEventListener('change', sync);
   }
 
   document.querySelectorAll('canvas[data-scene]').forEach((canvas) => {

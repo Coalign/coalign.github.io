@@ -4,16 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Get product news and development updates from Coalign, shared context for teams building with coding agents.">
-  <title>Get updates — Coalign</title>
+  <meta name="description" content="Request a Coalign demo or get updates on how coding agents can coordinate across your team.">
+  <meta property="og:image" content="https://coalign.github.io/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Coalign — Catch conflicting changes before code review.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:title" content="Request a Coalign demo or get updates">
+  <meta property="og:description" content="See how two developers share approved work between coding agents.">
+  <meta property="og:type" content="website">
+  <title>Demo and updates — Coalign</title>
   <link rel="icon" href="assets/favicon.svg?v=logo-2" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/geist-variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="site.css?v=1">
-  <script src="art.js?v=1" defer></script>
-  <script src="contact.js?v=light-1" defer></script>
+  <link rel="stylesheet" href="site.css?v=4">
+  <script src="art.js?v=2" defer></script>
+  <script src="contact.js?v=light-3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link demo-skip" href="#demo">Skip to content</a>
 
   <header class="site-header">
     <a class="wordmark" href="index.html" aria-label="Coalign home" translate="no"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27 16 5h7L10 27H3ZM17 27l8-14h7l-8 14h-7Z"/></svg>coalign</a>
@@ -21,25 +30,34 @@
   </header>
 
   <main id="main">
+    <section id="demo" tabindex="-1" class="hero" aria-labelledby="demo-title">
+      <h1 id="demo-title">Request a Coalign demo.</h1>
+      <div class="hero-side">
+        <p>See two developers connect their agents, share a change and check an answer against the code. We’ll use a sample project.</p>
+        <a class="pill pill-solid" href="mailto:shanjanuary@gmail.com?subject=Coalign%20demo%20request&amp;body=I%27d%20like%20a%20demo%20of%20Coalign.%0AOur%20team%20uses%20...%0AWe%20run%20into%20rework%20when%20...">Open demo request in email</a>
+        <p class="signup-note">Send the draft to request your demo. If your mail app doesn’t open, email <strong>shanjanuary@gmail.com</strong> with the subject “Coalign demo request”.</p>
+      </div>
+    </section>
     <section class="hero" aria-labelledby="signup-title">
       <h1 id="signup-title">Get Coalign updates.</h1>
       <div class="hero-side">
-        <p>Product news, notes on agent collaboration, and ways to try Coalign with your team. We write only when there is something to say.</p>
+        <p>Get occasional emails about new features and opportunities to try Coalign with your team.</p>
         <div class="signup">
           <form id="updates-form" data-signup-mode="email" action="mailto:shanjanuary@gmail.com?subject=Coalign%20updates%20signup" method="post" enctype="text/plain">
             <label for="signup-email">Your email address</label>
             <div class="signup-row">
-              <input id="signup-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" maxlength="254" required aria-describedby="signup-note signup-error">
-              <button class="pill pill-solid" id="signup-submit" type="submit"><span class="submit-label">Request updates</span></button>
+              <input id="signup-email" name="email" type="email" spellcheck="false" autocapitalize="none" autocomplete="email" inputmode="email" placeholder="you@company.com" maxlength="254" required aria-describedby="signup-note signup-error">
+              <button class="pill pill-solid" id="signup-submit" type="submit"><span class="submit-label">Prepare email</span></button>
             </div>
             <div class="signup-trap" aria-hidden="true"><label for="signup-website">Website</label><input id="signup-website" name="website" tabindex="-1" autocomplete="off"></div>
             <p id="signup-error" class="signup-error" role="alert" hidden></p>
-            <p id="signup-note" class="signup-note">Opens an email to Coalign. Send it to request updates.</p>
+            <p id="signup-note" class="signup-note">This prepares a draft. Send it from your mail app to request updates.</p>
           </form>
           <div id="signup-success" class="signup-success" role="status" tabindex="-1" hidden>
-            <h2>You’re on the list.</h2>
-            <p>Your email is saved for Coalign updates. Thanks for following what we’re building.</p>
-            <a id="signup-email-request" class="signup-link" hidden>Open signup email</a>
+            <h2>Send your email to finish.</h2>
+            <p>Your request is ready to send.</p>
+            <a id="signup-email-request" class="pill pill-solid" hidden>Open email draft</a>
+            <p class="signup-note">No mail app? Send “Please add me to Coalign updates” to shanjanuary@gmail.com from your preferred address.</p>
             <button type="button" class="signup-link" id="signup-reset">Use a different email</button>
           </div>
           <noscript><p class="signup-note">Use the form to open a signup email, or <a href="mailto:shanjanuary@gmail.com?subject=Coalign%20updates">email the team</a>.</p></noscript>
@@ -49,6 +67,12 @@
     </section>
 
     <figure class="hero-art">
+      <button type="button" class="motion-control" hidden aria-label="Pause animations">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+          <path class="pause" d="M4 3h3v12H4zM11 3h3v12h-3z"/>
+          <path class="play" d="M4 2v14l12-7z"/>
+        </svg>
+      </button>
       <div class="panel panel-short"><canvas data-scene="sign" aria-hidden="true"></canvas></div>
     </figure>
   </main>
